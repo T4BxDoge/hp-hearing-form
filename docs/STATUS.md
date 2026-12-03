@@ -17,6 +17,7 @@
   - [ ] PC用のLINE友だち追加QR画像（`sites/re-sense/images/line-qr.png`）。LINE公式アカウントの管理画面からダウンロードしたものを受け取ったら置くだけで、PCではQRが出るようになる
   - [ ] サービスの説明文は制作時の仮の文章のまま（先方の確認待ち）
   - [ ] Googleアナリティクスは未設定（`SITE.gaId` に測定IDを入れれば動く）
+  - [x] 決済完了のお礼メール（2026-12-03）：Discord bot（IT2097/discord-bot の `welcome_mail.py`）が Stripe の checkout.session.completed を受けて Resend で送信。差出人 info@resense-inc.com、名前はリジェ／DFSで分ける。リジェはDiscord招待URL（Railway `REJE_DISCORD_INVITE_URL`）、DFSは会員専用公式LINE（`DFS_MAIL_URL`、標準 https://lin.ee/YRXZIfp）を案内。Resend は会社のGmailで登録、resense-inc.com を Cloudflare の自動設定で認証済み
   - [x] Stripe 設定済み（2026-11-21）：リジェは Stripe の料金表（`reje/index.html` の `<stripe-pricing-table>`、同意チェックで表示）、DFS は Payment Link（`site.js` の `SITE.stripe.dfs`）。カスタマーポータル（解約・カード変更）のURLは未設定 → `SITE.stripePortal`
   - [x] リジェを3プランに（2026-11-22）：スタンダード 2,200円／アフィリエイト 3,300円（紹介特典あり）／プレミアム 4,400円（すべて）。紹介特典は 500／750／1,000円、受け取れるのはアフィリエイト・プレミアムプランの会員。紹介制度規約は先方の改定版（2026-11-22）に、支払い方法（会費から差し引き、超えた分は月1回振込）を足したもの。特商法・利用規約のプラン名も更新
   - [x] 紹介リンク（`reje/?ref=コード`）：`lp.js` の `applyReferral` がコードを30日間覚え、Stripe の料金表に `client-reference-id` として渡す。記録と特典の付与は Discord bot（IT2097/discord-bot の `referral.py`）
